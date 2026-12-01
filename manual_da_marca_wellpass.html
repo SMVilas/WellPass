@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WellPass — Manual de Identidade Visual & Brand Guidelines</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            wp: {
+              indigo: '#1E1B4B',
+              indigoLight: '#2E2975',
+              emerald: '#10B981',
+              emeraldDark: '#059669',
+              amber: '#F59E0B',
+              amberDark: '#D97706',
+              mist: '#F8FAFC',
+              slate: '#0F172A',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Estilo customizado para scrollbar e transição suave */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F8FAFC;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    .grid-pattern {
+      background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+  </style>
+</head>
+<body class="bg-wp-mist text-wp-slate font-sans antialiased selection:bg-wp-emerald selection:text-white">
+
+  <!-- Toast de Notificação (Copiar / Download) -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-wp-indigo text-white px-5 py-3.5 rounded-2xl shadow-xl border border-white/10 flex items-center gap-3 text-sm font-medium">
+      <span class="w-2.5 h-2.5 rounded-full bg-wp-emerald animate-pulse"></span>
+      <span id="toast-message">Copiado para a área de transferência!</span>
+    </div>
+  </div>
+
+  <!-- Barra Superior Mobile -->
+  <header class="lg:hidden sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <!-- Mini Ícone WellPass -->
+      <svg class="w-8 h-8" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8 22H28L46 68L36 86L8 22Z" fill="#10B981"/>
+        <path d="M46 68L64 22H46L36 86L46 68Z" fill="#059669"/>
+        <path d="M46 22H64L82 68L72 86L46 22Z" fill="#F59E0B"/>
+        <path d="M82 68L98 34L86 28L114 14L112 44L100 38L82 86L72 86L82 68Z" fill="#D97706"/>
+      </svg>
+      <span class="font-display font-extrabold text-lg text-wp-indigo tracking-tight">WellPass <span class="text-xs font-normal text-slate-400 ml-1">Brand Book</span></span>
+    </div>
+    <button id="mobile-menu-btn" class="p-2.5 rounded-xl bg-slate-100 text-wp-indigo hover:bg-slate-200 transition" aria-label="Abrir Menu">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </header>
+
+  <!-- Drawer Menu Mobile -->
+  <div id="mobile-drawer" class="fixed inset-0 z-50 hidden lg:hidden">
+    <div id="mobile-backdrop" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs"></div>
+    <aside class="relative w-72 max-w-[85vw] h-full bg-white shadow-2xl p-6 flex flex-col justify-between overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between mb-8">
+          <span class="font-display font-extrabold text-xl text-wp-indigo">WellPass</span>
+          <button id="close-menu-btn" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100">✕</button>
+        </div>
+        <nav class="space-y-1.5 text-sm font-medium">
+          <a href="#visao-geral" class="mobile-link block px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100">01. Visão Geral & Voz</a>
+          <a href="#logotipo" class="mobile-link block px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100">02. Logotipo & Versões</a>
+          <a href="#paleta" class="mobile-link block px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100">03. Paleta Institucional</a>
+          <a href="#sazonais" class="mobile-link block px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100">04. Cores Sazonais</a>
+          <a href="#tipografia" class="mobile-link block px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100">05. Tipografia</a>
+          <a href="#redes-sociais" class="mobile-link block px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100">06. Redes Sociais & Specs</a>
+          <a href="#automacao-ia" class="mobile-link block px-3.5 py-2.5 rounded-xl bg-wp-indigo/5 text-wp-indigo font-semibold">07. Base para IA & n8n</a>
+        </nav>
+      </div>
+      <div class="pt-6 border-t border-slate-100 text-xs text-slate-400">
+        Versão 1.0 • Identidade Oficial
+      </div>
+    </aside>
+  </div>
+
+  <div class="max-w-[1440px] mx-auto flex">
+    <!-- Sidebar Fixa Desktop -->
+    <aside class="hidden lg:flex flex-col justify-between w-72 shrink-0 sticky top-0 h-screen bg-white border-r border-slate-200/80 p-7 overflow-y-auto">
+      <div>
+        <!-- Logo Sidebar -->
+        <div class="mb-8 pb-6 border-b border-slate-100">
+          <div class="flex items-center gap-3">
+            <svg class="w-10 h-10 shrink-0" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6 20H27L46 68L36 88L6 20Z" fill="#10B981"/>
+              <path d="M46 68L65 20H46L36 88L46 68Z" fill="#059669"/>
+              <path d="M46 20H65L83 68L73 88L46 20Z" fill="#F59E0B"/>
+              <path d="M83 68L99 33L87 27L115 12L113 43L101 37L83 88H73L83 68Z" fill="#D97706"/>
+            </svg>
+            <div>
+              <div class="font-display font-extrabold text-xl text-wp-indigo leading-none tracking-tight">WellPass</div>
+              <div class="text-[11px] font-semibold uppercase tracking-widest text-wp-emerald mt-1">Brand Guidelines</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navegação -->
+        <nav class="space-y-1 text-sm font-medium" id="desktop-nav">
+          <a href="#visao-geral" class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-wp-indigo transition">
+            <span class="text-xs font-bold text-slate-400">01</span> Visão Geral & Voz
+          </a>
+          <a href="#logotipo" class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-wp-indigo transition">
+            <span class="text-xs font-bold text-slate-400">02</span> Logotipo & Assinatura
+          </a>
+          <a href="#paleta" class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-wp-indigo transition">
+            <span class="text-xs font-bold text-slate-400">03</span> Paleta Institucional
+          </a>
+          <a href="#sazonais" class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-wp-indigo transition">
+            <span class="text-xs font-bold text-slate-400">04</span> Cores Sazonais
+          </a>
+          <a href="#tipografia" class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-wp-indigo transition">
+            <span class="text-xs font-bold text-slate-400">05</span> Tipografia
+          </a>
+          <a href="#redes-sociais" class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-wp-indigo transition">
+            <span class="text-xs font-bold text-slate-400">06</span> Redes Sociais & Specs
+          </a>
+          <a href="#automacao-ia" class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-wp-indigo text-white shadow-sm hover:bg-wp-indigoLight transition mt-3">
+            <span class="text-xs font-bold text-wp-amber">07</span> Base para IA & n8n
+          </a>
+        </nav>
+      </div>
+
+      <!-- Rodapé Sidebar -->
+      <div class="pt-6 border-t border-slate-100">
+        <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/70">
+          <p class="text-xs font-semibold text-wp-indigo">Pronto para GitHub Pages</p>
+          <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">Hospede este arquivo como <code class="bg-white px-1 py-0.5 rounded border text-slate-700">index.html</code> para servir de referência visual e RAG para agentes de IA.</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-1 min-w-0 px-5 sm:px-10 lg:px-14 py-8 lg:py-12 space-y-20">
+
+      <!-- HERO / CAPA -->
+      <section class="relative overflow-hidden rounded-3xl bg-wp-indigo text-white p-8 sm:p-12 lg:p-16 shadow-xl">
+        <!-- Formas decorativas geométricas -->
+        <div class="absolute -right-16 -top-16 w-72 h-72 rounded-full bg-wp-emerald/20 blur-2xl pointer-events-none"></div>
+        <div class="absolute right-20 -bottom-20 w-64 h-64 rounded-full bg-wp-amber/20 blur-2xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-3xl">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-wp-emerald text-xs font-bold uppercase tracking-wider mb-6">
+            <span class="w-2 h-2 rounded-full bg-wp-emerald"></span> Manual da Marca • Edição Digital 2026
+          </span>
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[52px] leading-[1.12] tracking-tight mb-6">
+            Energia, movimento e bem-estar corporativo em cada ponto de contato.
+          </h1>
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mb-8">
+            Este guia reúne as diretrizes oficiais de identidade visual, cores institucionais, campanhas sazonais e padrões digitais da <strong class="text-white">WellPass</strong> — estruturado tanto para designers quanto para agentes de Inteligência Artificial e automações de marketing.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a href="#logotipo" class="px-5 py-3 rounded-xl bg-wp-emerald hover:bg-wp-emeraldDark text-white font-semibold text-sm transition shadow-lg shadow-wp-emerald/25">
+              Explorar Identidade
+            </a>
+            <a href="#automacao-ia" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm transition">
+              Copiar Base para n8n / IA →
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 01. VISÃO GERAL & TOM DE VOZ -->
+      <section id="visao-geral" class="scroll-mt-24 space-y-6">
+        <div class="flex items-center gap-3">
+          <span class="px-2.5 py-1 rounded-lg bg-wp-indigo text-white font-display font-bold text-xs">01</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-wp-indigo tracking-tight">Essência & Tom de Voz</h2>
+        </div>
+        <p class="text-slate-600 max-w-3xl leading-relaxed">
+          A <strong>WellPass</strong> conecta empresas e colaboradores a uma rotina mais ativa, saudável e equilibrada. Nossa comunicação equilibra a seriedade estratégica exigida pelo RH B2B com a energia acolhedora que engaja pessoas no dia a dia.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs">
+            <div class="w-10 h-10 rounded-xl bg-wp-indigo/10 text-wp-indigo flex items-center justify-center font-display font-extrabold mb-4">01</div>
+            <h3 class="font-display font-bold text-lg text-wp-indigo mb-2">Autoridade Moderna (B2B)</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Dados claros, linguagem objetiva e foco em resultados reais para lideranças e RH: retenção de talentos, redução de turnover e clima organizacional.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs">
+            <div class="w-10 h-10 rounded-xl bg-wp-emerald/15 text-wp-emeraldDark flex items-center justify-center font-display font-extrabold mb-4">02</div>
+            <h3 class="font-display font-bold text-lg text-wp-indigo mb-2">Vitalidade & Proximidade</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Incentivamos o movimento possível e a saúde integral sem elitismo. Tom positivo, humano, direto e livre de jargões médicos complexos.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs">
+            <div class="w-10 h-10 rounded-xl bg-wp-amber/15 text-wp-amberDark flex items-center justify-center font-display font-extrabold mb-4">03</div>
+            <h3 class="font-display font-bold text-lg text-wp-indigo mb-2">O que Evitamos</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Estética hospitalar fria, discursos culpabilizadores sobre produtividade tóxica, textos longos sem respiro visual ou promessas exageradas.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02. LOGOTIPO & ASSINATURA -->
+      <section id="logotipo" class="scroll-mt-24 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-3 mb-2">
+              <span class="px-2.5 py-1 rounded-lg bg-wp-indigo text-white font-display font-bold text-xs">02</span>
+              <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-wp-indigo tracking-tight">Logotipo & Assinatura Visual</h2>
+            </div>
+            <p class="text-slate-600 max-w-2xl leading-relaxed">
+              O símbolo une o monograma <strong>"W"</strong> em fita geométrica dobrada com uma <strong>seta direcional ascendente</strong> — representando evolução contínua, saúde ativa e acesso desbloqueado. Clique para baixar os arquivos vetoriais (SVG) ou PNG transparente.
+            </p>
+          </div>
+        </div>
+
+        <!-- Grid das 4 Versões Oficiais do Logo -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+          <!-- Card 1: Versão Principal -->
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs flex flex-col">
+            <div class="grid-pattern bg-white h-56 flex items-center justify-center p-8 border-b border-slate-100">
+              <svg id="svg-logo-primary" class="w-64 h-auto" viewBox="0 0 420 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- W Esquerdo (Esmeralda) -->
+                <path d="M12 24H35L55 76L44 96L12 24Z" fill="#10B981"/>
+                <path d="M55 76L75 24H54L44 96L55 76Z" fill="#059669"/>
+                <!-- W Direito + Seta (Âmbar) -->
+                <path d="M54 24H75L95 76L84 96L54 24Z" fill="#F59E0B"/>
+                <path d="M95 76L113 38L100 31L132 14L130 49L117 42L95 96H84L95 76Z" fill="#D97706"/>
+                <path d="M95 76L113 38L100 31L132 14L112 41L95 76Z" fill="#F59E0B"/>
+                <!-- Tipografia WellPass -->
+                <text x="150" y="74" fill="#1E1B4B" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="54" letter-spacing="-1.5">WellPass</text>
+              </svg>
+            </div>
+            <div class="p-5 flex items-center justify-between gap-4 bg-white">
+              <div>
+                <h3 class="font-display font-bold text-wp-indigo text-base">Versão Principal (Positiva)</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Uso padrão sobre fundos brancos ou Branco Névoa (#F8FAFC).</p>
+              </div>
+              <div class="flex gap-2 shrink-0">
+                <button onclick="downloadLogo('svg-logo-primary', 'wellpass-logo-principal', 'svg')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-wp-indigo text-xs font-semibold transition">SVG</button>
+                <button onclick="downloadLogo('svg-logo-primary', 'wellpass-logo-principal', 'png')" class="px-3 py-2 rounded-xl bg-wp-indigo hover:bg-wp-indigoLight text-white text-xs font-semibold transition">PNG</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Versão Negativa -->
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs flex flex-col">
+            <div class="bg-wp-indigo h-56 flex items-center justify-center p-8 border-b border-slate-800">
+              <svg id="svg-logo-negative" class="w-64 h-auto" viewBox="0 0 420 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 24H35L55 76L44 96L12 24Z" fill="#10B981"/>
+                <path d="M55 76L75 24H54L44 96L55 76Z" fill="#059669"/>
+                <path d="M54 24H75L95 76L84 96L54 24Z" fill="#F59E0B"/>
+                <path d="M95 76L113 38L100 31L132 14L130 49L117 42L95 96H84L95 76Z" fill="#D97706"/>
+                <path d="M95 76L113 38L100 31L132 14L112 41L95 76Z" fill="#F59E0B"/>
+                <text x="150" y="74" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="54" letter-spacing="-1.5">WellPass</text>
+              </svg>
+            </div>
+            <div class="p-5 flex items-center justify-between gap-4 bg-white">
+              <div>
+                <h3 class="font-display font-bold text-wp-indigo text-base">Versão Negativa (Fundo Escuro)</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Uso obrigatório sobre Índigo Noturno (#1E1B4B) e fotos escuras.</p>
+              </div>
+              <div class="flex gap-2 shrink-0">
+                <button onclick="downloadLogo('svg-logo-negative', 'wellpass-logo-negativa', 'svg')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-wp-indigo text-xs font-semibold transition">SVG</button>
+                <button onclick="downloadLogo('svg-logo-negative', 'wellpass-logo-negativa', 'png')" class="px-3 py-2 rounded-xl bg-wp-indigo hover:bg-wp-indigoLight text-white text-xs font-semibold transition">PNG</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Versão Monocromática Branca -->
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs flex flex-col">
+            <div class="bg-gradient-to-br from-wp-emerald to-teal-700 h-56 flex items-center justify-center p-8 border-b border-slate-100">
+              <svg id="svg-logo-mono" class="w-64 h-auto" viewBox="0 0 420 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 24H35L55 76L44 96L12 24Z" fill="#FFFFFF"/>
+                <path d="M55 76L75 24H54L44 96L55 76Z" fill="#FFFFFF" fill-opacity="0.78"/>
+                <path d="M54 24H75L95 76L84 96L54 24Z" fill="#FFFFFF"/>
+                <path d="M95 76L113 38L100 31L132 14L130 49L117 42L95 96H84L95 76Z" fill="#FFFFFF" fill-opacity="0.82"/>
+                <text x="150" y="74" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="54" letter-spacing="-1.5">WellPass</text>
+              </svg>
+            </div>
+            <div class="p-5 flex items-center justify-between gap-4 bg-white">
+              <div>
+                <h3 class="font-display font-bold text-wp-indigo text-base">Versão Monocromática Branca</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Para campanhas sazonais (Outubro Rosa, Novembro Azul, etc.).</p>
+              </div>
+              <div class="flex gap-2 shrink-0">
+                <button onclick="downloadLogo('svg-logo-mono', 'wellpass-logo-mono-branca', 'svg')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-wp-indigo text-xs font-semibold transition">SVG</button>
+                <button onclick="downloadLogo('svg-logo-mono', 'wellpass-logo-mono-branca', 'png')" class="px-3 py-2 rounded-xl bg-wp-indigo hover:bg-wp-indigoLight text-white text-xs font-semibold transition">PNG</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4: Símbolo Isolado / Avatar -->
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs flex flex-col">
+            <div class="grid-pattern bg-slate-50 h-56 flex items-center justify-center p-8 border-b border-slate-100 gap-8">
+              <!-- Avatar Redondo Instagram Preview -->
+              <div class="w-28 h-28 rounded-full bg-wp-indigo shadow-lg flex items-center justify-center p-4 ring-4 ring-white">
+                <svg id="svg-logo-icon" class="w-20 h-20" viewBox="0 0 140 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M10 24H33L53 76L42 96L10 24Z" fill="#10B981"/>
+                  <path d="M53 76L73 24H52L42 96L53 76Z" fill="#059669"/>
+                  <path d="M52 24H73L93 76L82 96L52 24Z" fill="#F59E0B"/>
+                  <path d="M93 76L111 38L98 31L130 14L128 49L115 42L93 96H82L93 76Z" fill="#D97706"/>
+                  <path d="M93 76L111 38L98 31L130 14L110 41L93 76Z" fill="#F59E0B"/>
+                </svg>
+              </div>
+              <div class="text-xs text-slate-500 max-w-[170px] space-y-1.5">
+                <p class="font-bold text-wp-indigo">Avatar & Favicon</p>
+                <p>Use apenas o monograma "W" em avatares de perfil (@wellpass_senac) e ícones de app.</p>
+              </div>
+            </div>
+            <div class="p-5 flex items-center justify-between gap-4 bg-white">
+              <div>
+                <h3 class="font-display font-bold text-wp-indigo text-base">Símbolo Isolado (Monograma W)</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Altura mínima: 48px em posts digitais • Arejamento: 1x altura do W.</p>
+              </div>
+              <div class="flex gap-2 shrink-0">
+                <button onclick="downloadLogo('svg-logo-icon', 'wellpass-simbolo-w', 'svg')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-wp-indigo text-xs font-semibold transition">SVG</button>
+                <button onclick="downloadLogo('svg-logo-icon', 'wellpass-simbolo-w', 'png')" class="px-3 py-2 rounded-xl bg-wp-indigo hover:bg-wp-indigoLight text-white text-xs font-semibold transition">PNG</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Regras de Uso Indevido -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200/80">
+          <h3 class="font-display font-bold text-base text-wp-indigo mb-4">Proteção da Marca — Usos Proibidos</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+            <div class="p-3.5 rounded-xl bg-red-50/70 border border-red-100 text-slate-700">
+              <span class="font-bold text-red-600 block mb-1">✕ Inverter as cores do W</span>
+              O lado esquerdo deve ser sempre Esmeralda (#10B981) e a seta direita Âmbar (#F59E0B).
+            </div>
+            <div class="p-3.5 rounded-xl bg-red-50/70 border border-red-100 text-slate-700">
+              <span class="font-bold text-red-600 block mb-1">✕ Distorcer proporções</span>
+              Nunca estique horizontalmente ou incline o logotipo fora do eixo original.
+            </div>
+            <div class="p-3.5 rounded-xl bg-red-50/70 border border-red-100 text-slate-700">
+              <span class="font-bold text-red-600 block mb-1">✕ Baixo contraste</span>
+              Não aplique o texto Índigo (#1E1B4B) sobre fundos escuros ou fotos sem máscara.
+            </div>
+            <div class="p-3.5 rounded-xl bg-red-50/70 border border-red-100 text-slate-700">
+              <span class="font-bold text-red-600 block mb-1">✕ Efeitos externos</span>
+              Proibido adicionar sombras projetadas artificiais, brilhos neon ou contornos no texto.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. PALETA DE CORES INSTITUCIONAL -->
+      <section id="paleta" class="scroll-mt-24 space-y-6">
+        <div>
+          <div class="flex items-center gap-3 mb-2">
+            <span class="px-2.5 py-1 rounded-lg bg-wp-indigo text-white font-display font-bold text-xs">03</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-wp-indigo tracking-tight">Paleta Institucional — Energia & Movimento</h2>
+          </div>
+          <p class="text-slate-600 max-w-2xl leading-relaxed">
+            Clique em qualquer cartão de cor abaixo para copiar o código <strong>HEX</strong> imediatamente para a área de transferência.
+          </p>
+        </div>
+
+        <!-- Swatches Principais -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+          <!-- Índigo Noturno -->
+          <button onclick="copyText('#1E1B4B', 'HEX #1E1B4B (Índigo Noturno) copiado!')" class="group text-left bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md transition focus:outline-none">
+            <div class="h-32 bg-[#1E1B4B] p-5 flex flex-col justify-between">
+              <span class="self-start px-2.5 py-1 rounded-full bg-white/15 text-white text-[11px] font-semibold">Cor Primária</span>
+              <span class="text-white/80 text-xs font-medium opacity-0 group-hover:opacity-100 transition">Clique para copiar HEX →</span>
+            </div>
+            <div class="p-5">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-lg text-wp-indigo">Índigo Noturno</h3>
+                <code class="font-mono font-bold text-sm text-wp-indigo bg-slate-100 px-2.5 py-1 rounded-lg">#1E1B4B</code>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">RGB: 30, 27, 75</p>
+              <p class="text-xs text-slate-600 mt-3 leading-relaxed">Fundos de autoridade B2B, títulos principais e blocos de alto contraste.</p>
+            </div>
+          </button>
+
+          <!-- Verde-Esmeralda -->
+          <button onclick="copyText('#10B981', 'HEX #10B981 (Verde-Esmeralda) copiado!')" class="group text-left bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md transition focus:outline-none">
+            <div class="h-32 bg-[#10B981] p-5 flex flex-col justify-between">
+              <span class="self-start px-2.5 py-1 rounded-full bg-black/15 text-white text-[11px] font-semibold">Cor Secundária</span>
+              <span class="text-white text-xs font-medium opacity-0 group-hover:opacity-100 transition">Clique para copiar HEX →</span>
+            </div>
+            <div class="p-5">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-lg text-wp-indigo">Verde-Esmeralda</h3>
+                <code class="font-mono font-bold text-sm text-wp-emeraldDark bg-emerald-50 px-2.5 py-1 rounded-lg">#10B981</code>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">RGB: 16, 185, 129</p>
+              <p class="text-xs text-slate-600 mt-3 leading-relaxed">Vitalidade, saúde física, ícones positivos e lado esquerdo do símbolo W.</p>
+            </div>
+          </button>
+
+          <!-- Âmbar Dourado -->
+          <button onclick="copyText('#F59E0B', 'HEX #F59E0B (Âmbar Dourado) copiado!')" class="group text-left bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md transition focus:outline-none">
+            <div class="h-32 bg-[#F59E0B] p-5 flex flex-col justify-between">
+              <span class="self-start px-2.5 py-1 rounded-full bg-black/15 text-white text-[11px] font-semibold">Cor de Acento</span>
+              <span class="text-white text-xs font-medium opacity-0 group-hover:opacity-100 transition">Clique para copiar HEX →</span>
+            </div>
+            <div class="p-5">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-lg text-wp-indigo">Âmbar Dourado</h3>
+                <code class="font-mono font-bold text-sm text-wp-amberDark bg-amber-50 px-2.5 py-1 rounded-lg">#F59E0B</code>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">RGB: 245, 158, 11</p>
+              <p class="text-xs text-slate-600 mt-3 leading-relaxed">Badges de destaque, dados estatísticos, botões de CTA e seta ascendente.</p>
+            </div>
+          </button>
+
+          <!-- Branco Névoa -->
+          <button onclick="copyText('#F8FAFC', 'HEX #F8FAFC (Branco Névoa) copiado!')" class="group text-left bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md transition focus:outline-none">
+            <div class="h-24 bg-[#F8FAFC] border-b border-slate-200/80 p-5 flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full bg-slate-200/80 text-slate-700 text-[11px] font-semibold">Fundo Neutro Claro</span>
+              <span class="text-slate-500 text-xs font-medium opacity-0 group-hover:opacity-100 transition">Copiar HEX</span>
+            </div>
+            <div class="p-5">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-base text-wp-indigo">Branco Névoa</h3>
+                <code class="font-mono font-bold text-xs text-slate-700 bg-slate-100 px-2.5 py-1 rounded-lg">#F8FAFC</code>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">RGB: 248, 250, 252 • Fundo padrão de posts limpos.</p>
+            </div>
+          </button>
+
+          <!-- Ardósia Profundo -->
+          <button onclick="copyText('#0F172A', 'HEX #0F172A (Ardósia Profundo) copiado!')" class="group text-left bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md transition focus:outline-none">
+            <div class="h-24 bg-[#0F172A] p-5 flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full bg-white/15 text-white text-[11px] font-semibold">Texto Principal Escuro</span>
+              <span class="text-white/80 text-xs font-medium opacity-0 group-hover:opacity-100 transition">Copiar HEX</span>
+            </div>
+            <div class="p-5">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-base text-wp-indigo">Ardósia Profundo</h3>
+                <code class="font-mono font-bold text-xs text-slate-700 bg-slate-100 px-2.5 py-1 rounded-lg">#0F172A</code>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">RGB: 15, 23, 42 • Textos corridos sobre fundo claro.</p>
+            </div>
+          </button>
+
+          <!-- Branco Puro -->
+          <button onclick="copyText('#FFFFFF', 'HEX #FFFFFF (Branco Puro) copiado!')" class="group text-left bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md transition focus:outline-none">
+            <div class="h-24 bg-[#FFFFFF] border-b border-slate-200/80 p-5 flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-[11px] font-semibold">Texto Claro & Cards</span>
+              <span class="text-slate-500 text-xs font-medium opacity-0 group-hover:opacity-100 transition">Copiar HEX</span>
+            </div>
+            <div class="p-5">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-base text-wp-indigo">Branco Puro</h3>
+                <code class="font-mono font-bold text-xs text-slate-700 bg-slate-100 px-2.5 py-1 rounded-lg">#FFFFFF</code>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">RGB: 255, 255, 255 • Tipografia sobre Índigo Noturno.</p>
+            </div>
+          </button>
+
+        </div>
+      </section>
+
+      <!-- 04. CORES SAZONAIS (CAMPANHAS DE CALENDÁRIO) -->
+      <section id="sazonais" class="scroll-mt-24 space-y-6">
+        <div>
+          <div class="flex items-center gap-3 mb-2">
+            <span class="px-2.5 py-1 rounded-lg bg-wp-indigo text-white font-display font-bold text-xs">04</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-wp-indigo tracking-tight">Diretrizes de Cores Sazonais</h2>
+          </div>
+          <p class="text-slate-600 max-w-3xl leading-relaxed">
+            Quando o agente de IA identificar datas comemorativas de saúde ou conscientização no calendário, a peça pode assumir a cor temática da campanha abaixo — respeitando rigorosamente a <strong>regra de contraste</strong> indicada para o texto e o logotipo WellPass.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Janeiro Branco -->
+          <div onclick="copyText('#D2DDED', 'Janeiro Branco (#D2DDED) copiado!')" class="cursor-pointer bg-white rounded-2xl p-4 border border-slate-200 hover:border-wp-indigo transition flex items-center gap-4">
+            <div class="w-14 h-14 rounded-xl shrink-0 bg-[#D2DDED] border border-slate-300/60 flex items-center justify-center font-mono text-[11px] font-bold text-[#1E1B4B]">Aa</div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <h3 class="font-display font-bold text-sm text-wp-indigo truncate">Janeiro Branco</h3>
+                <code class="text-[11px] font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-700">#D2DDED</code>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">Saúde Mental e Emocional</p>
+              <p class="text-[11px] font-medium text-wp-indigo mt-1">Logo e texto em Índigo (#1E1B4B)</p>
+            </div>
+          </div>
+
+          <!-- Fevereiro Roxo -->
+          <div onclick="copyText('#6B3FA0', 'Fevereiro Roxo (#6B3FA0) copiado!')" class="cursor-pointer bg-white rounded-2xl p-4 border border-slate-200 hover:border-wp-indigo transition flex items-center gap-4">
+            <div class="w-14 h-14 rounded-xl shrink-0 bg-[#6B3FA0] flex items-center justify-center font-mono text-[11px] font-bold text-white">Aa</div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <h3 class="font-display font-bold text-sm text-wp-indigo truncate">Fevereiro Roxo</h3>
+                <code class="text-[11px] font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-700">#6B3FA0</code>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">Lúpus, Fibromialgia e Alzheimer</p>
+              <p class="text-[11px] font-medium text-slate-600 mt-1">Logo e texto em Branco (#FFFFFF)</p>
+            </div>
+          </div>
+
+          <!-- Abril Azul / Verde -->
+          <div onclick="copyText('#09B3E6', 'Abril Azul (#09B3E6) copiado!')" class="cursor-pointer bg-white rounded-2xl p-4 border border-slate-200 hover:border-wp-indigo transition flex items-center gap-4">
+            <div class="w-14 h-14 rounded-xl shrink-0 bg-[#09B3E6] flex items-center justify-center font-mono text-[11px] font-bold text-white">Aa</div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <h3 class="font-display font-bold text-sm text-wp-indigo truncate">Abril Azul</h3>
+                <code class="text-[11px] font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-700">#09B3E6</code>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">Conscientização do Autismo</p>
+              <p class="text-[11px] font-medium text-slate-600 mt-1">Logo e texto em Branco (#FFFFFF)</p>
+            </div>
+          </div>
+
+          <!-- Maio Amarelo -->
+          <div onclick="copyText('#FFB907', 'Maio Amarelo (#FFB907) copiado!')" class="cursor-pointer bg-white rounded-2xl p-4 border border-slate-200 hover:border-wp-indigo transition flex items-center gap-4">
+            <div class="w-14 h-14 rounded-xl shrink-0 bg-[#FFB907] flex items-center justify-center font-mono text-[11px] font-bold text-[#1E1B4B]">Aa</div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <h3 class="font-display font-bold text-sm text-wp-indigo truncate">Maio Amarelo</h3>
+                <code class="text-[11px] font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-700">#FFB907</code>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">Prevenção e Segurança</p>
+              <p class="text-[11px] font-medium text-wp-indigo mt-1">Logo e texto em Índigo (#1E1B4B)</p>
+            </div>
+          </div>
+
+          <!-- Junho Vermelho -->
+          <div onclick="copyText('#CC1100', 'Junho Vermelho (#CC1100) copiado!')" class="cursor-pointer bg-white rounded-2xl p-4 border border-slate-200 hover:border-wp-indigo transition flex items-center gap-4">
+            <div class="w-14 h-14 rounded-xl shrink-0 bg-[#CC1100] flex items-center justify-center font-mono text-[11px] font-bold text-white">Aa</div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <h3 class="font-display font-bold text-sm text-wp-indigo truncate">Junho Vermelho</h3>
+                <code class="text-[11px] font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-700">#CC1100</code>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">Incentivo à Doação de Sangue</p>
+              <p class="text-[11px] font-medium text-slate-600 mt-1">Logo e texto em Branco (#FFFFFF)</p>
+            </div>
+          </div>
+
+          <!-- Setembro Amarelo -->
+          <div onclick="copyText('#FFB907', 'Setembro Amarelo (#FFB907) copiado!')" class="cursor-pointer bg-white rounded-2xl p-4 border border-slate-200 hover:border-wp-indigo transition flex items-center gap-4">
+            <div class="w-14 h-14 rounded-xl shrink-0 bg-[#FFB907] flex items-center justify-center font-mono text-[11px] font-bold text-[#1E1B4B]">Aa</div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <h3 class="font-display font-bold text-sm text-wp-indigo truncate">Setembro Amarelo</h3>
+                <code class="text-[11px] font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-700">#FFB907</code>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">Valorização da Vida & Saúde Mental</p>
+              <p class="text-[11px] font-medium text-wp-indigo mt-1">Logo e texto em Índigo (#1E1B4B)</p>
+            </div>
+          </div>
+
+          <!-- Outubro Rosa -->
+          <div onclick="copyText('#EE6E8F', 'Outubro Rosa (#EE6E8F) copiado!')" class="cursor-pointer bg-white rounded-2xl p-4 border border-slate-200 hover:border-wp-indigo transition flex items-center gap-4">
+            <div class="w-14 h-14 rounded-xl shrink-0 bg-[#EE6E8F] flex items-center justify-center font-mono text-[11px] font-bold text-white">Aa</div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <h3 class="font-display font-bold text-sm text-wp-indigo truncate">Outubro Rosa</h3>
+                <code class="text-[11px] font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-700">#EE6E8F</code>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">Prevenção ao Câncer de Mama</p>
+              <p class="text-[11px] font-medium text-slate-600 mt-1">Logo e texto em Branco (#FFFFFF)</p>
+            </div>
+          </div>
+
+          <!-- Novembro Azul -->
+          <div onclick="copyText('#09B3E6', 'Novembro Azul (#09B3E6) copiado!')" class="cursor-pointer bg-white rounded-2xl p-4 border border-slate-200 hover:border-wp-indigo transition flex items-center gap-4">
+            <div class="w-14 h-14 rounded-xl shrink-0 bg-[#09B3E6] flex items-center justify-center font-mono text-[11px] font-bold text-white">Aa</div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <h3 class="font-display font-bold text-sm text-wp-indigo truncate">Novembro Azul</h3>
+                <code class="text-[11px] font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-700">#09B3E6</code>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">Saúde Integral do Homem</p>
+              <p class="text-[11px] font-medium text-slate-600 mt-1">Logo e texto em Branco (#FFFFFF)</p>
+            </div>
+          </div>
+
+          <!-- Black Friday Corporativa -->
+          <div onclick="copyText('#090909', 'Black Friday (#090909) copiado!')" class="cursor-pointer bg-white rounded-2xl p-4 border border-slate-200 hover:border-wp-indigo transition flex items-center gap-4">
+            <div class="w-14 h-14 rounded-xl shrink-0 bg-[#090909] flex items-center justify-center font-mono text-[11px] font-bold text-wp-amber">Aa</div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <h3 class="font-display font-bold text-sm text-wp-indigo truncate">Black Friday</h3>
+                <code class="text-[11px] font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-700">#090909</code>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">Campanhas Promocionais B2B</p>
+              <p class="text-[11px] font-medium text-slate-600 mt-1">Texto Branco + acentos #10B981 / #F59E0B</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05. TIPOGRAFIA -->
+      <section id="tipografia" class="scroll-mt-24 space-y-6">
+        <div>
+          <div class="flex items-center gap-3 mb-2">
+            <span class="px-2.5 py-1 rounded-lg bg-wp-indigo text-white font-display font-bold text-xs">05</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-wp-indigo tracking-tight">Sistema Tipográfico</h2>
+          </div>
+          <p class="text-slate-600 max-w-2xl leading-relaxed">
+            Utilizamos exclusivamente fontes abertas do <strong>Google Fonts</strong>, garantindo renderização idêntica no Canva Pro, no site institucional e nas peças geradas via HTML/CSS no n8n.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Plus Jakarta Sans -->
+          <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-xs space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-wp-emerald">Títulos & Destaques</span>
+                <h3 class="font-display font-extrabold text-2xl text-wp-indigo mt-0.5">Plus Jakarta Sans</h3>
+              </div>
+              <span class="px-3 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">Bold 700 / ExtraBold 800</span>
+            </div>
+            <div class="font-display text-4xl sm:text-5xl font-extrabold text-wp-indigo tracking-tight">
+              Aa Bb Cc 123
+            </div>
+            <p class="font-display font-bold text-lg text-slate-700 leading-snug">
+              "Empresas saudáveis crescem com equipes em movimento."
+            </p>
+            <div class="text-xs text-slate-500 pt-2 border-t border-slate-100">
+              <strong>Uso em Posts (1080×1350px):</strong> Tamanho entre <code class="bg-slate-100 px-1 rounded">52px</code> e <code class="bg-slate-100 px-1 rounded">72px</code>, line-height <code class="bg-slate-100 px-1 rounded">1.15</code>.
+            </div>
+          </div>
+
+          <!-- Inter -->
+          <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-xs space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-wp-amberDark">Corpo de Texto & Badges</span>
+                <h3 class="font-sans font-bold text-2xl text-wp-indigo mt-0.5">Inter</h3>
+              </div>
+              <span class="px-3 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">Regular 400 / SemiBold 600</span>
+            </div>
+            <div class="font-sans text-4xl sm:text-5xl font-semibold text-wp-indigo tracking-tight">
+              Aa Bb Cc 123
+            </div>
+            <p class="font-sans text-sm text-slate-600 leading-relaxed">
+              Proporciona legibilidade máxima em telas de smartphones, subtítulos explicativos, gráficos de RH e etiquetas superiores de categoria.
+            </p>
+            <div class="text-xs text-slate-500 pt-2 border-t border-slate-100">
+              <strong>Uso em Posts (1080×1350px):</strong> Subtítulos entre <code class="bg-slate-100 px-1 rounded">26px</code> e <code class="bg-slate-100 px-1 rounded">34px</code>, line-height <code class="bg-slate-100 px-1 rounded">1.4</code>.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06. REDES SOCIAIS & FORMATOS -->
+      <section id="redes-sociais" class="scroll-mt-24 space-y-6">
+        <div>
+          <div class="flex items-center gap-3 mb-2">
+            <span class="px-2.5 py-1 rounded-lg bg-wp-indigo text-white font-display font-bold text-xs">06</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-wp-indigo tracking-tight">Redes Sociais & Margens de Segurança</h2>
+          </div>
+          <p class="text-slate-600 max-w-3xl leading-relaxed">
+            Padrões dimensionais adotados na automação de conteúdo para Instagram (<code class="text-wp-indigo font-semibold">@wellpass_senac</code>) e LinkedIn corporativo.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Feed Instagram 4:5 -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-2.5 py-1 rounded-lg bg-wp-emerald/15 text-wp-emeraldDark text-xs font-bold">Padrão Automação</span>
+                <span class="font-mono text-xs font-bold text-slate-500">4:5 Vertical</span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-wp-indigo">Feed Instagram</h3>
+              <p class="font-mono text-sm font-semibold text-wp-indigo mt-1">1080 × 1350 px</p>
+              <p class="text-xs text-slate-600 mt-3 leading-relaxed">
+                Formato principal gerado pelo n8n. Exige <strong>padding mínimo de 80px</strong> em todos os lados e logotipo WellPass fixado no rodapé ou topo.
+              </p>
+            </div>
+            <!-- Diagrama visual -->
+            <div class="mt-6 bg-slate-100 rounded-xl p-4 flex justify-center">
+              <div class="w-28 h-36 bg-wp-indigo rounded-lg p-2.5 flex flex-col justify-between border-2 border-dashed border-wp-emerald">
+                <span class="w-10 h-1.5 rounded bg-wp-amber"></span>
+                <div class="space-y-1">
+                  <div class="w-full h-2 rounded bg-white"></div>
+                  <div class="w-4/5 h-2 rounded bg-white"></div>
+                  <div class="w-3/5 h-1.5 rounded bg-white/50"></div>
+                </div>
+                <span class="w-12 h-2 rounded bg-wp-emerald"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stories / Reels 9:16 -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">Tela Cheia</span>
+                <span class="font-mono text-xs font-bold text-slate-500">9:16 Vertical</span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-wp-indigo">Instagram Stories</h3>
+              <p class="font-mono text-sm font-semibold text-wp-indigo mt-1">1080 × 1920 px</p>
+              <p class="text-xs text-slate-600 mt-3 leading-relaxed">
+                Manter <strong>250px livres no topo</strong> (avatar/barra de progresso) e <strong>320px livres na base</strong> (campo de resposta e ícones).
+              </p>
+            </div>
+            <div class="mt-6 bg-slate-100 rounded-xl p-4 flex justify-center">
+              <div class="w-22 h-36 bg-wp-indigo rounded-lg flex flex-col justify-between overflow-hidden">
+                <div class="h-4 bg-red-500/30 border-b border-red-400/50 text-[7px] text-center text-white/80">250px livre</div>
+                <div class="px-2 space-y-1">
+                  <div class="w-full h-2 rounded bg-white"></div>
+                  <div class="w-3/4 h-2 rounded bg-wp-emerald"></div>
+                </div>
+                <div class="h-5 bg-red-500/30 border-t border-red-400/50 text-[7px] text-center text-white/80">320px livre</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LinkedIn Corporativo -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-2.5 py-1 rounded-lg bg-wp-amber/15 text-wp-amberDark text-xs font-bold">Expansão B2B</span>
+                <span class="font-mono text-xs font-bold text-slate-500">1:1 ou 4:5</span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-wp-indigo">LinkedIn Feed</h3>
+              <p class="font-mono text-sm font-semibold text-wp-indigo mt-1">1080 × 1080 px</p>
+              <p class="text-xs text-slate-600 mt-3 leading-relaxed">
+                Ideal para infográficos de RH, pesquisas de clima e artigos sobre benefícios corporativos. Padding mínimo de <strong>72px</strong>.
+              </p>
+            </div>
+            <div class="mt-6 bg-slate-100 rounded-xl p-4 flex justify-center items-center">
+              <div class="w-32 h-32 bg-white rounded-lg p-3 flex flex-col justify-between border-2 border-dashed border-wp-indigo/40">
+                <span class="w-10 h-1.5 rounded bg-wp-indigo"></span>
+                <div class="space-y-1">
+                  <div class="w-full h-2 rounded bg-wp-indigo"></div>
+                  <div class="w-2/3 h-2 rounded bg-wp-amber"></div>
+                </div>
+                <span class="w-12 h-2 rounded bg-wp-emerald"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07. BASE DE CONHECIMENTO PARA IA & n8n -->
+      <section id="automacao-ia" class="scroll-mt-24 space-y-6">
+        <div class="bg-wp-indigo rounded-3xl p-6 sm:p-10 text-white shadow-xl">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-white/10">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-wp-amber text-wp-indigo font-bold text-xs uppercase tracking-wider mb-2">
+                Integração n8n • Gemini • HTML/CSS to Image
+              </span>
+              <h2 class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight">Base de Conhecimento para Agentes de IA</h2>
+              <p class="text-slate-300 text-sm mt-1 max-w-2xl">
+                Copie o bloco estruturado abaixo e cole no <strong>System Message</strong> do seu AI Agent (Gemini) no n8n para que todas as peças automatizadas sigam este manual.
+              </p>
+            </div>
+            <button onclick="copyKnowledgeBase()" class="shrink-0 px-5 py-3.5 rounded-xl bg-wp-emerald hover:bg-wp-emeraldDark text-white font-bold text-sm transition flex items-center gap-2 shadow-lg cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+              </svg>
+              Copiar Prompt / Manual para n8n
+            </button>
+          </div>
+
+          <!-- Bloco de Código Copiável -->
+          <div class="mt-6 relative">
+            <pre id="ai-knowledge-code" class="bg-slate-950/80 text-slate-200 p-5 rounded-2xl text-xs font-mono leading-relaxed overflow-x-auto border border-white/10 max-h-96">MANUAL_DA_MARCA_WELLPASS = {
+  "marca": "WellPass",
+  "segmento": "Plataforma B2B de benefícios corporativos, atividade física e bem-estar",
+  "tom_de_voz": "Energético, moderno, confiável e humano. Foco em RH (produtividade e retenção) e colaboradores (qualidade de vida).",
+  "paleta_institucional": {
+    "primaria_indigo": "#1E1B4B",
+    "secundaria_esmeralda": "#10B981",
+    "acento_ambar": "#F59E0B",
+    "fundo_claro": "#F8FAFC",
+    "texto_escuro": "#0F172A",
+    "texto_claro": "#FFFFFF"
+  },
+  "cores_sazonais": {
+    "Janeiro Branco": {"hex": "#D2DDED", "texto_e_logo": "#1E1B4B"},
+    "Fevereiro Roxo": {"hex": "#6B3FA0", "texto_e_logo": "#FFFFFF"},
+    "Abril Azul": {"hex": "#09B3E6", "texto_e_logo": "#FFFFFF"},
+    "Maio Amarelo": {"hex": "#FFB907", "texto_e_logo": "#1E1B4B"},
+    "Junho Vermelho": {"hex": "#CC1100", "texto_e_logo": "#FFFFFF"},
+    "Setembro Amarelo": {"hex": "#FFB907", "texto_e_logo": "#1E1B4B"},
+    "Outubro Rosa": {"hex": "#EE6E8F", "texto_e_logo": "#FFFFFF"},
+    "Novembro Azul": {"hex": "#09B3E6", "texto_e_logo": "#FFFFFF"},
+    "Black Friday": {"hex": "#090909", "texto_e_logo": "#FFFFFF"}
+  },
+  "tipografia_google_fonts": {
+    "titulos": "Plus Jakarta Sans (weights: 700, 800; size: 52px-72px; line-height: 1.15)",
+    "corpo": "Inter (weights: 400, 500, 600; size: 26px-34px; line-height: 1.4)"
+  },
+  "especificacoes_instagram_feed": {
+    "dimensoes": "1080px x 1350px",
+    "padding_minimo": "80px",
+    "logotipo_svg_inline": "Usar monograma W bicolor (#10B981 esquerda, #F59E0B seta direita) + tipografia WellPass no topo ou rodapé."
+  }
+}</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="pt-8 pb-12 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div class="flex items-center gap-2">
+          <span class="font-display font-bold text-wp-indigo">WellPass</span>
+          <span>• Manual de Identidade Visual & Automação de Marketing</span>
+        </div>
+        <div>MBA em Inteligência Artificial para Negócios • 2026</div>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- Scripts de Interatividade (Copiar HEX, Download SVG/PNG, Menu Mobile) -->
+  <script>
+    // Sistema de Toast
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2800);
+    }
+
+    // Copiar Texto / HEX usando fallback seguro para iframes
+    function copyText(text, message) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(message || 'Copiado!');
+      } catch (err) {
+        showToast('Erro ao copiar texto.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Copiar Base de Conhecimento n8n
+    function copyKnowledgeBase() {
+      const code = document.getElementById('ai-knowledge-code').innerText;
+      copyText(code, 'Manual da Marca (JSON) copiado para o n8n!');
+    }
+
+    // Download dos Logos em SVG ou PNG Transparente
+    function downloadLogo(svgId, filename, format) {
+      const svgEl = document.getElementById(svgId);
+      if (!svgEl) return;
+
+      const serializer = new XMLSerializer();
+      let source = serializer.serializeToString(svgEl);
+      if (!source.match(/^<svg[^>]+xmlns="http\:\/\/www\.w3\.org\/2000\/svg"/)) {
+        source = source.replace(/^<svg/, '<svg xmlns="http://www.w3.org/2000/svg"');
+      }
+
+      if (format === 'svg') {
+        const blob = new Blob([source], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        triggerDownload(url, `${filename}.svg`);
+        showToast(`Download iniciado: ${filename}.svg`);
+      } else if (format === 'png') {
+        const canvas = document.createElement('canvas');
+        const viewBox = svgEl.getAttribute('viewBox').split(' ');
+        const scale = 3; // Alta resolução
+        canvas.width = parseInt(viewBox[2]) * scale;
+        canvas.height = parseInt(viewBox[3]) * scale;
+        const ctx = canvas.getContext('2d');
+
+        const img = new Image();
+        const svgBlob = new Blob([source], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(svgBlob);
+
+        img.onload = function () {
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          URL.revokeObjectURL(url);
+          const pngUrl = canvas.toDataURL('image/png');
+          triggerDownload(pngUrl, `${filename}.png`);
+          showToast(`Download iniciado: ${filename}.png (Fundo Transparente)`);
+        };
+        img.src = url;
+      }
+    }
+
+    function triggerDownload(url, filename) {
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    // Controle do Menu Mobile
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const closeMenuBtn = document.getElementById('close-menu-btn');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const mobileBackdrop = document.getElementById('mobile-backdrop');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    function toggleDrawer(open) {
+      if (open) {
+        mobileDrawer.classList.remove('hidden');
+      } else {
+        mobileDrawer.classList.add('hidden');
+      }
+    }
+
+    mobileMenuBtn.addEventListener('click', () => toggleDrawer(true));
+    closeMenuBtn.addEventListener('click', () => toggleDrawer(false));
+    mobileBackdrop.addEventListener('click', () => toggleDrawer(false));
+    mobileLinks.forEach(link => link.addEventListener('click', () => toggleDrawer(false)));
+  </script>
+</body>
+</html>
